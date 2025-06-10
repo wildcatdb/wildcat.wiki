@@ -2,6 +2,8 @@ Wildcat's block manager provides atomic high-performance file I/O with durabilit
 
 The block manager can chain data written to it larger than it's allowed block size which for the overall system allows for very large blocks.  The block manager can read back the chain blocks in it's chunked order.
 
+You can find a diagram of the architecture below.
+
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                        Block Manager Architecture                           │
@@ -86,6 +88,7 @@ The block manager can chain data written to it larger than it's allowed block si
 ```
 
 #### Core
+A few of the block managers code features are
 - **Direct I/O** Uses pread/pwrite system calls for atomic, position-independent operations
 - **Block chaining** Supports multi-block data with automatic chain management
 - **Free block management** Atomic queue-based allocation with block reuse
@@ -93,17 +96,19 @@ The block manager can chain data written to it larger than it's allowed block si
 - **Concurrent access** Thread-safe operations with lock-free design where possible
 
 #### Block Structure
+Each block as a set structure
 - **Block Manager Header validation** Magic number and version verification
 - **Block metadata (header)** Size, next block ID, and CRC checksums
 - **Chain support** Automatic handling of data spanning multiple blocks
 - **Free space tracking** Intelligent free block scanning and allocation
 
 #### Sync Options
+You can select you durability level.
 - **SyncNone** No disk synchronization (fastest, least durable)
 - **SyncFull** Synchronous writes with fdatasync (safest, slower)
 - **SyncPartial** Background synchronization at configurable intervals (balanced)
 
 #### Recovery Features
-- **Block validation** CRC verification on all block reads
+- **Block validation** CRC verification on all block reads which assists Wildcat in determining which blocks are corrupt.
 - **Chain reconstruction** Automatic detection and handling of multi-block data
-- **Free space recovery** Intelligent scanning to rebuild free block allocation table
+- **Free space recovery**  Scanning to rebuild free block allocation table
