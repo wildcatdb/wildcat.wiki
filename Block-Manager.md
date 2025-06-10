@@ -11,7 +11,7 @@ You can find a diagram of the architecture below.
 │                                                                             │
 │  File Layout:                                                               │
 │  ┌─────────────────────────────────────────────────────────────────────┐    │
-│  │ Header (32B)                                                        │    │
+│  │ Main Block Manager Header (32B)                                     │    │
 │  │ ┌─────────────────────────────────────────────────────────────────┐ │    │
 │  │ │ CRC | Magic       | Version | BlockSize | Allotment             │ │    │
 │  │ │ u32 | u32         | u32     | u32       | u64                   │ │    │
@@ -96,7 +96,7 @@ A few of the block managers code features are
 - **Concurrent access** Thread-safe operations with lock-free design where possible
 
 #### Block Structure
-Each block as a set structure
+Each block has a set structure
 - **Block Manager Header validation** Magic number and version verification
 - **Block metadata (header)** Size, next block ID, and CRC checksums
 - **Chain support** Automatic handling of data spanning multiple blocks
