@@ -1,3 +1,5 @@
+Wildcat attempts to use lock-free data structures where possible and background operations for potentially long running operations.  We try to solve the multi-writer bottlenecks with most modern systems today.  Whilst other systems slow down due to concurrency, Wildcat can speed up.
+
 ```
 ┌────────────────────────────────────────────────────────────────────────────┐
 │                                                                            │
