@@ -5,7 +5,7 @@ Wildcat is a high-performance embedded key-value storage engine written in Go wi
 
 ## What makes Wildcat different?
 - Lock-free concurrency that scales with available CPU cores
-- Background operations for flushing and compaction to eliminate write bottlenecks
+- Background operations for flushing and compaction to eliminate LSM tree bottlenecks
 - ACID-compliant isolation with snapshot consistency
 - Embedded design with C bindings for cross-language integration
 
