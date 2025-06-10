@@ -1,4 +1,6 @@
-# Welcome to Wildcat
+<img src="https://github.com/wildcatdb/wildcat/blob/master/artwork/wildcat-logo.png" width="68px" style="float: left"/>
+<h2 style="float: left;">Welcome to Wildcat</h2>
+
 Wildcat is a high-performance embedded key-value storage engine written in Go with C interoperability. Built on LSM tree architecture with MVCC transaction control and lock-free data structures, Wildcat delivers exceptional read/write performance while maintaining immediate consistency and durability guarantees.
 
 ## What makes Wildcat different?
