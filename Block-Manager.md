@@ -2,11 +2,11 @@ Wildcat's block manager provides atomic high-performance file I/O with durabilit
 
 The block manager can chain data written to it larger than it's allowed block size which for the overall system allows for very large blocks.  The block manager can read back the chain blocks in it's chunked order.
 
-You can find a diagram of the architecture below.
+You can find a diagram of the design below.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                        Block Manager Architecture                           │
+│                        Block Manager Design                                 │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                             │
 │  File Layout:                                                               │
