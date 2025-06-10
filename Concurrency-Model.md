@@ -1,4 +1,6 @@
-Wildcat attempts to use lock-free data structures where possible and background operations for potentially long running operations like flushing and compaction.  We try to solve the multi-writer bottlenecks with most modern systems today;  Whilst other systems slow down due to concurrency, Wildcat can speed up if threaded resources allow for it.
+Wildcat is designed for high-concurrency performance through lock-free data structures and asynchronous background operations. 
+
+Unlike traditional databases that create bottlenecks under heavy concurrent load, Wildcat eliminates multi-writer contention by using atomic operations for core data structures and delegating expensive operations like flushing and compaction to background threads. This architecture allows Wildcat to scale performance with available CPU cores -- the more concurrent threads, the faster it runs.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────┐
