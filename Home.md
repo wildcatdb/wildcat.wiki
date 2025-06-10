@@ -1,4 +1,10 @@
 # Welcome to Wildcat
-Wildcat is a high-performance embedded key-value storage engine written in Go with C interoperability that leverages LSM tree architecture, MVCC transaction control, and lock-free data structures to deliver exceptional read/write performance with immediate consistency and durability guarantees.
+Wildcat is a high-performance embedded key-value storage engine written in Go with C interoperability. Built on LSM tree architecture with MVCC transaction control and lock-free data structures, Wildcat delivers exceptional read/write performance while maintaining immediate consistency and durability guarantees.
 
-Currently the wiki is very much in progress but feel free to look around.  Over time you will see the wiki tighten up and follow a more pleasant flow. 
+## What makes Wildcat different?
+- Lock-free concurrency that scales with available CPU cores
+- Background operations for flushing and compaction to eliminate write bottlenecks
+- ACID-compliant isolation with snapshot consistency
+- Embedded design with C bindings for cross-language integration
+
+This wiki covers Wildcat's core architectural design and implementation details. We're actively expanding the documentation, so expect improvements in organization and flow over time.
