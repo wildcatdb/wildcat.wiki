@@ -1,4 +1,6 @@
-Wildcat's block manager provides a low-level, atomic high-performance file I/O with sophisticated features.
+Wildcat's block manager provides atomic high-performance file I/O with durability, and recovery features.  It is used for Wildcat's write ahead logs (WAL files), and SSTables which are btrees.  
+
+The block manager can chain data written to it larger than it's allowed block size which for the overall system allows for very large blocks.  The block manager can read back the chain blocks in it's chunked order.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
