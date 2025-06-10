@@ -1,4 +1,4 @@
-Wildcat's Bloom Filter is a probabilistic data structure used to quickly check if a key is possibly present in a set, with a configurable false positive rate.
+Wildcat's Bloom Filter is a probabilistic data structure used to quickly check if a key is possibly present in a set, with a configurable false positive rate.  Wildcat uses bloom filters for each SSTable.  Bloom filters are kept in memory and are part of the SSTables meta data (if configured).  When there is a retrieval operation Wildcat can quickly check if a key is present in a btree(sstable) without having to scan.
 ```
 ┌────────────────────────────────────────────────────────────────────────────┐
 │                          Wildcat Bloom Filter                              │
