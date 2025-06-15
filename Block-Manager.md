@@ -1,14 +1,8 @@
 Wildcat's block manager provides atomic high-performance file I/O with durability, and recovery features.  It is used for Wildcat's write ahead logs (WAL files), and SSTables which are btrees.  
 
-The block manager can chain data written to it larger than it's allowed block size which for the overall system allows for very large blocks.  The block manager can read back the chain blocks in it's chunked order.
-
-You can find a diagram of the design below.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                        Block Manager Design                                 │
-├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                             │
 │  File Layout:                                                               │
 │  ┌─────────────────────────────────────────────────────────────────────┐    │
 │  │ Main Block Manager Header (32B)                                     │    │
@@ -33,7 +27,10 @@ You can find a diagram of the design below.
 │  │ │ [Remaining space zeroed out]                                    │ │    │
 │  │ └─────────────────────────────────────────────────────────────────┘ │    │
 │  └─────────────────────────────────────────────────────────────────────┘    │
-│                                                                             │
+```
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
 │  Block Chaining (for large data):                                           │
 │  ┌─────────────────────────────────────────────────────────────────────┐    │
 │  │ Block 5                Block 8                Block 12              │    │
