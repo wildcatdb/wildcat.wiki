@@ -85,20 +85,11 @@ Wildcat's block manager provides atomic high-performance file I/O with durabilit
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-On start up of a block manager, the block manager check's if the file is empty, if so a new block manager header is created.  The block manager will then from that point verify the existing header as the file is not empty.
+## Startup Process
+On startup, the block manager checks if the file is empty. If so, it creates a new block manager header. Otherwise, it verifies the existing header.
 
+## Concurrency & I/O
+The block manager uses pread/pwrite system calls for atomic, position-independent operations that allow concurrent writers to operate safely. When writing blocks, it supports multi-block data with automatic chain management and uses atomic queue-based allocation with block reuse.
 
-The block manager uses pread/pwrite system calls for atomic, position-independent operations to allow for concurrent writers to operate.
-
-When writing blocks to the block manager, it supports multi-block data with automatic chain management.
-When writing blocks the block manager uses an atomic queue-based allocation with block reuse.
-
-#### Sync Options
-You can select you durability level.
-- **SyncNone** No disk synchronization (fastest, least durable)
-- **SyncFull** Synchronous writes with fdatasync (safest, slower)
-- **SyncPartial** Background synchronization at configurable intervals (balanced)
-
-#### Recovery Features
-CRC verification on all block reads which assists Wildcat in determining which blocks are corrupt.
-The block manager scans from last block to rebuild free block allocation table on start up.
+## Recovery Features
+CRC verification on all block reads assists Wildcat in determining which blocks are corrupt. On startup, the block manager scans from the last block to rebuild the free block allocation table.
