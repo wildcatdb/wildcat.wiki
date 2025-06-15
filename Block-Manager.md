@@ -85,20 +85,13 @@ Wildcat's block manager provides atomic high-performance file I/O with durabilit
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-#### Core
-A few of the block managers code features are
-- **Direct I/O** Uses pread/pwrite system calls for atomic, position-independent operations
-- **Block chaining** Supports multi-block data with automatic chain management
-- **Free block management** Atomic queue-based allocation with block reuse
-- **CRC verification** All blocks include CRC32 checksums for data integrity
-- **Concurrent access** Thread-safe operations with lock-free design where possible
+On start up of a block manager, the block manager check's if the file is empty, if so a new block manager header is created.  The block manager will then from that point verify the existing header as the file is not empty.
 
-#### Block Structure
-Each block has a set structure
-- **Block Manager Header validation** Magic number and version verification
-- **Block metadata (header)** Size, next block ID, and CRC checksums
-- **Chain support** Automatic handling of data spanning multiple blocks
-- **Free space tracking** Intelligent free block scanning and allocation
+
+The block manager uses pread/pwrite system calls for atomic, position-independent operations to allow for concurrent writers to operate.
+
+When writing blocks to the block manager, it supports multi-block data with automatic chain management.
+When writing blocks the block manager uses an atomic queue-based allocation with block reuse.
 
 #### Sync Options
 You can select you durability level.
@@ -107,6 +100,5 @@ You can select you durability level.
 - **SyncPartial** Background synchronization at configurable intervals (balanced)
 
 #### Recovery Features
-- **Block validation** CRC verification on all block reads which assists Wildcat in determining which blocks are corrupt.
-- **Chain reconstruction** Automatic detection and handling of multi-block data
-- **Free space recovery**  Scanning to rebuild free block allocation table
+CRC verification on all block reads which assists Wildcat in determining which blocks are corrupt.
+The block manager scans from last block to rebuild free block allocation table on start up.
