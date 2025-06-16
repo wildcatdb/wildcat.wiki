@@ -44,6 +44,7 @@
 │  │ - Merge overlapping key ranges                                      │   │
 │  │ - Resolve duplicate keys (newest wins)                              │   │
 │  │ - Apply tombstones for deletions                                    │   │
+│  │ - Last level partitioning when capacity exceeded                    │   │
 │  └─────────────────────────────────────────────────────────────────────┘   │
 │                                  │                                         │
 │                                  ▼                                         │
@@ -78,6 +79,7 @@
 │  │ ID: 123 | Min: "apple" | Max: "zebra" | Size: 64MB                  │   │
 │  │ EntryCount: 50000 | Level: 1 | BloomFilter: Present                 │   │
 │  │ Timestamp: 1609459200000 (latest timestamp based on entries)        │   │
+│  │ isMerging: atomic flag | isBeingRead: atomic flag                   │   │
 │  └─────────────────────────────────────────────────────────────────────┘   │
 │                                                                            │
 │  File Layout:                                                              │
@@ -114,11 +116,12 @@
 │  └─────────────────────────┘          └─────────────────────────────────┘  │
 │                                                                            │
 │  Read Path:                                                                │
-│  1. Range Check (Min/Max keys)                                             │
-│  2. Bloom Filter Check (if enabled)                                        │
-│  3. BTree Search in KLog                                                   │
-│  4. Value Retrieval from VLog                                              │
-│  5. MVCC Timestamp Filtering                                               │
+│  1. Entry Count Check (skip if empty)                                      │
+│  2. Range Check (Min/Max keys)                                             │
+│  3. Bloom Filter Check (if enabled)                                        │
+│  4. BTree Search in KLog                                                   │
+│  5. Value Retrieval from VLog                                              │
+│  6. MVCC Timestamp Filtering                                               │
 │                                                                            │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -152,6 +155,7 @@ During lookups
 - **L3+** Leveled compaction based on key range overlaps
 - **Concurrent execution** Configurable max concurrency with priority-based job scheduling
 - **Cooldown mechanism** Prevents thrashing with configurable cooldown periods
+- **Last level partitioning** When last level exceeds capacity, redistributes data to L-1 (70%) and L-2 (30%) by default
 
 #### Compaction Scoring Formula
 ```
@@ -167,4 +171,5 @@ score = (levelSize / capacity) * sizeWeight + (sstableCount / threshold) * count
 - **Priority queue** Jobs sorted by compaction score (highest first)
 - **Concurrent execution** Up to `MaxCompactionConcurrency` jobs run simultaneously
 - **Atomic operations** Source SSTables marked as merging, target level updated atomically
+- **Active read safety** Waits for isBeingRead flag to clear before removing SSTables
 - **Cleanup** Old SSTable files removed after successful compaction
