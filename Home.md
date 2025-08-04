@@ -8,5 +8,3 @@ Wildcat is a high-performance storage engine written in Go with C interoperabili
 - Background operations for flushing and compaction to eliminate LSM tree bottlenecks
 - ACID-compliant isolation with timestamp based consistency
 - Embedded design with C bindings for cross-language integration
-
-This wiki covers Wildcat's core architectural design and implementation details. We're actively expanding the documentation, so expect improvements in organization and flow over time.
